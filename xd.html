@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoTrack - Plataforma de Gestión Ambiental Urbana</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --eco-green: #2d8659;
+            --eco-light-green: #4CAF50;
+            --eco-blue: #0077be;
+            --eco-yellow: #f9d71c;
+            --eco-dark: #1a3e2b;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, var(--eco-green) 0%, var(--eco-blue) 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 20"><defs><radialGradient id="a" cx="50%" cy="50%"><stop offset="0%" stop-color="%23ffffff" stop-opacity="0.1"/><stop offset="100%" stop-color="%23ffffff" stop-opacity="0"/></radialGradient></defs><circle r="3" cx="10" cy="10" fill="url(%23a)"><animateTransform attributeName="transform" type="translate" values="0 0; 90 0; 0 0" dur="10s" repeatCount="indefinite"/></circle></svg>');
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .navbar {
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand {
+            font-weight: bold;
+            color: var(--eco-green) !important;
+            font-size: 1.5rem;
+        }
+
+        .nav-link {
+            color: var(--eco-dark) !important;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--eco-green) !important;
+            transform: translateY(-2px);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .btn-eco {
+            background: var(--eco-yellow);
+            border: none;
+            color: var(--eco-dark);
+            font-weight: bold;
+            padding: 12px 30px;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(249, 215, 28, 0.4);
+        }
+
+        .btn-eco:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(249, 215, 28, 0.6);
+            color: var(--eco-dark);
+        }
+
+        .btn-outline-eco {
+            border: 2px solid white;
+            color: white;
+            font-weight: bold;
+            padding: 12px 30px;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline-eco:hover {
+            background: white;
+            color: var(--eco-green);
+            transform: translateY(-3px);
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border: none;
+            height: 100%;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--eco-light-green), var(--eco-green));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+            color: white;
+        }
+
+        .stats-section {
+            background: var(--eco-dark);
+            color: white;
+            padding: 5rem 0;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--eco-yellow);
+        }
+
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .floating-elements .leaf {
+            position: absolute;
+            font-size: 2rem;
+            color: rgba(255, 255, 255, 0.1);
+            animation: floatLeaf 15s ease-in-out infinite;
+        }
+
+        @keyframes floatLeaf {
+            0%, 100% { 
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10%, 90% {
+                opacity: 1;
+            }
+            50% {
+                transform: translateY(-10vh) rotate(180deg);
+            }
+        }
+
+        .section-padding {
+            padding: 5rem 0;
+        }
+
+        @media (max-width: 768px) {
+            .hero-section {
+                min-height: 80vh;
+            }
+            
+            .stat-number {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-leaf me-2"></i>EcoTrack
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#inicio">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#caracteristicas">Características</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#estadisticas">Impacto</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="showLogin()">Iniciar Sesión</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link btn btn-eco ms-2" href="#" onclick="showRegister()">Registrarse</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero-section">
+        <div class="floating-elements">
+            <i class="leaf fas fa-leaf" style="left: 10%; animation-delay: 0s;"></i>
+            <i class="leaf fas fa-seedling" style="left: 20%; animation-delay: 3s;"></i>
+            <i class="leaf fas fa-tree" style="left: 80%; animation-delay: 6s;"></i>
+            <i class="leaf fas fa-leaf" style="left: 70%; animation-delay: 9s;"></i>
+        </div>
+        
+        <div class="container hero-content">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 class="display-4 fw-bold text-white mb-4">
+                        El Futuro Verde de tu Ciudad
+                    </h1>
+                    <p class="lead text-white mb-4">
+                        Monitorea, reporta y mejora la calidad ambiental de tu entorno urbano con nuestra plataforma inteligente de gestión ambiental.
+                    </p>
+                    <div class="d-flex flex-column flex-sm-row gap-3">
+                        <button class="btn btn-eco btn-lg" onclick="showDashboard()">
+                            <i class="fas fa-play me-2"></i>Ver Demo
+                        </button>
+                        <button class="btn btn-outline-eco btn-lg">
+                            <i class="fas fa-download me-2"></i>Descargar App
+                        </button>
+                    </div>
+                </div>
+                <div class="col-lg-6 text-center">
+                    <div class="position-relative">
+                        <div class="bg-white rounded-circle p-5 shadow-lg d-inline-block">
+                            <i class="fas fa-globe-americas" style="font-size: 8rem; color: var(--eco-green);"></i>
+                        </div>
+                        <div class="position-absolute top-0 start-0">
+                            <div class="bg-warning rounded-circle p-3 shadow">
+                                <i class="fas fa-sun text-white fs-3"></i>
+                            </div>
+                        </div>
+                        <div class="position-absolute bottom-0 end-0">
+                            <div class="bg-info rounded-circle p-3 shadow">
+                                <i class="fas fa-cloud-rain text-white fs-3"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="caracteristicas" class="section-padding bg-light">
+        <div class="container">
+            <div class="row text-center mb-5">
+                <div class="col-lg-8 mx-auto">
+                    <h2 class="display-5 fw-bold text-dark mb-4">Características Principales</h2>
+                    <p class="lead text-muted">
+                        Descubre todas las herramientas que EcoTrack pone a tu disposición para crear un entorno más sostenible.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card text-center">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h4 class="fw-bold mb-3">Monitoreo en Tiempo Real</h4>
+                        <p class="text-muted">
+                            Visualiza datos ambientales actualizados: calidad del aire, temperatura, humedad y ruido urbano.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card text-center">
+                        <div class="feature-icon">
+                            <i class="fas fa-map-marked-alt"></i>
+                        </div>
+                        <h4 class="fw-bold mb-3">Mapas Inteligentes</h4>
+                        <p class="text-muted">
+                            Explora mapas interactivos con datos ambientales georreferenciados de toda tu ciudad.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card text-center">
+                        <div class="feature-icon">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <h4 class="fw-bold mb-3">Reportes Ciudadanos</h4>
+                        <p class="text-muted">
+                            Reporta problemas ambientales y colabora con tu comunidad para crear soluciones efectivas.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card text-center">
+                        <div class="feature-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <h4 class="fw-bold mb-3">Retos Ecológicos</h4>
+                        <p class="text-muted">
+                            Participa en desafíos ambientales, gana puntos y obtén recompensas por tus acciones verdes.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card text-center">
+                        <div class="feature-icon">
+                            <i class="fas fa-bell"></i>
+                        </div>
+                        <h4 class="fw-bold mb-3">Alertas Inteligentes</h4>
+                        <p class="text-muted">
+                            Recibe notificaciones automáticas sobre condiciones ambientales críticas en tu zona.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card text-center">
+                        <div class="feature-icon">
+                            <i class="fas fa-calculator"></i>
+                        </div>
+                        <h4 class="fw-bold mb-3">Huella de Carbono</h4>
+                        <p class="text-muted">
+                            Calcula y rastrea tu impacto ambiental personal con nuestra calculadora inteligente.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section id="estadisticas" class="stats-section">
+        <div class="container">
+            <div class="row text-center">
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="stat-number">15K+</div>
+                    <h5>Usuarios Activos</h5>
+                    <p class="text-muted">Ciudadanos comprometidos con el medio ambiente</p>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="stat-number">250+</div>
+                    <h5>Sensores Desplegados</h5>
+                    <p class="text-muted">Monitoreo continuo en toda la ciudad</p>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="stat-number">85%</div>
+                    <h5>Mejora en Calidad</h5>
+                    <p class="text-muted">Reducción de contaminación reportada</p>
+                </div>
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="stat-number">1.2M</div>
+                    <h5>Toneladas CO₂</h5>
+                    <p class="text-muted">Reducidas gracias a nuestros usuarios</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section-padding bg-light">
+        <div class="container text-center">
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <h2 class="display-5 fw-bold mb-4">¿Listo para transformar tu ciudad?</h2>
+                    <p class="lead text-muted mb-4">
+                        Únete a miles de ciudadanos que ya están creando un futuro más sostenible.
+                    </p>
+                    <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center">
+                        <button class="btn btn-eco btn-lg" onclick="showRegister()">
+                            <i class="fas fa-user-plus me-2"></i>Crear Cuenta Gratuita
+                        </button>
+                        <button class="btn btn-outline-secondary btn-lg" onclick="showDashboard()">
+                            <i class="fas fa-eye me-2"></i>Explorar Demo
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h5 class="fw-bold">
+                        <i class="fas fa-leaf me-2"></i>EcoTrack
+                    </h5>
+                    <p class="text-muted">
+                        Transformando ciudades hacia un futuro más sostenible a través de la tecnología y la participación ciudadana.
+                    </p>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h6 class="fw-bold">Plataforma</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-muted text-decoration-none">Dashboard</a></li>
+                        <li><a href="#" class="text-muted text-decoration-none">Mapas</a></li>
+                        <li><a href="#" class="text-muted text-decoration-none">Reportes</a></li>
+                        <li><a href="#" class="text-muted text-decoration-none">Retos</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h6 class="fw-bold">Empresa</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-muted text-decoration-none">Nosotros</a></li>
+                        <li><a href="#" class="text-muted text-decoration-none">Blog</a></li>
+                        <li><a href="#" class="text-muted text-decoration-none">Carreras</a></li>
+                        <li><a href="#" class="text-muted text-decoration-none">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h6 class="fw-bold">Soporte</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-muted text-decoration-none">FAQ</a></li>
+                        <li><a href="#" class="text-muted text-decoration-none">Documentación</a></li>
+                        <li><a href="#" class="text-muted text-decoration-none">API</a></li>
+                        <li><a href="#" class="text-muted text-decoration-none">Status</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h6 class="fw-bold">Síguenos</h6>
+                    <div class="d-flex gap-2">
+                        <a href="#" class="text-muted"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-muted"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-muted"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-muted"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <small class="text-muted">© 2025 EcoTrack. Todos los derechos reservados.</small>
+                </div>
+                <div class="col-md-6 text-end">
+                    <small class="text-muted">
+                        <a href="#" class="text-muted text-decoration-none me-3">Privacidad</a>
+                        <a href="#" class="text-muted text-decoration-none">Términos</a>
+                    </small>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Navigation functions
+        function showLogin() {
+            alert('Funcionalidad de Login - Próximamente implementaremos el formulario de inicio de sesión');
+        }
+
+        function showRegister() {
+            alert('Funcionalidad de Registro - Próximamente implementaremos el formulario de registro');
+        }
+
+        function showDashboard() {
+            alert('Demo del Dashboard - Próximamente mostraremos el panel de control principal');
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Navbar background change on scroll
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 100) {
+                navbar.style.background = 'rgba(255, 255, 255, 0.98)';
+            } else {
+                navbar.style.background = 'rgba(255, 255, 255, 0.95)';
+            }
+        });
+
+        // Counter animation
+        function animateCounters() {
+            const counters = document.querySelectorAll('.stat-number');
+            
+            counters.forEach(counter => {
+                const target = parseInt(counter.textContent.replace(/[^\d]/g, ''));
+                const duration = 2000;
+                const step = target / (duration / 16);
+                let current = 0;
+                
+                const timer = setInterval(() => {
+                    current += step;
+                    if (current >= target) {
+                        current = target;
+                        clearInterval(timer);
+                    }
+                    
+                    if (counter.textContent.includes('K')) {
+                        counter.textContent = Math.floor(current / 1000) + 'K+';
+                    } else if (counter.textContent.includes('%')) {
+                        counter.textContent = Math.floor(current) + '%';
+                    } else if (counter.textContent.includes('M')) {
+                        counter.textContent = (current / 1000000).toFixed(1) + 'M';
+                    } else {
+                        counter.textContent = Math.floor(current) + '+';
+                    }
+                }, 16);
+            });
+        }
+
+        // Intersection Observer for counter animation
+        const observerOptions = {
+            threshold: 0.5
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounters();
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        observer.observe(document.querySelector('#estadisticas'));
+    </script>
+</body>
+</html>
